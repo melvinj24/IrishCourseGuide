@@ -1,18 +1,27 @@
+import React from "react";
 import { createBrowserRouter } from "react-router-dom";
-import AuthCallback from "./AuthCallback";
-import Home from "./Home";
 
-export const router = createBrowserRouter(
-  [
-    {
-      path: "/",
-      element: <Home />,
-    },
-    {
-      // This is the route defined in your application's redirect URL
-      path: "/auth/callback",
-      element: <AuthCallback />,
-    },
-  ],
-  { basename: import.meta.env.BASE_URL },
-);
+// Pages
+import CourseSearch from "./pages/CourseSearch";
+import CourseDetails from "./pages/CourseDetails";
+import ProfessorDetails from "./pages/ProfessorDetails";
+import CompareCourses from "./pages/CompareCourses";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    element: <CourseSearch />,
+  },
+  {
+    path: "/course/:id",
+    element: <CourseDetails />,
+  },
+  {
+    path: "/professor/:id",
+    element: <ProfessorDetails />,
+  },
+  {
+    path: "/compare",
+    element: <CompareCourses />,
+  },
+]);
