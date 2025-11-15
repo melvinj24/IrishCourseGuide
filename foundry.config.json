@@ -1,0 +1,12 @@
+{
+  "foundryUrl": "https://ratemycourse-notredame.usw-22.palantirfoundry.com",
+  "site": {
+    "application": "ri.third-party-applications.main.application.db02a26c-ffa9-46b9-afeb-310de316d610",
+    "directory": "./dist",
+    "autoVersion": {
+      "type": "git-describe",
+      "tagPrefix": ""
+    },
+    "uploadOnly": false
+  }
+}
