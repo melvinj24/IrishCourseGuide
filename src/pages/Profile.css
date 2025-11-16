@@ -1,11 +1,10 @@
 .profile-container {
-  max-width: 720px;
+  max-width: 1080px;  /* MATCH app-main */
   margin: auto;
   text-align: center;
 }
 
 .profile-title {
-  font-size: 2rem;
   font-weight: 700;
   color: #0c2340;
 }
