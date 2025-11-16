@@ -1,30 +1,31 @@
-import palantirLogo from "/palantir.svg";
-import reactLogo from "/react.svg";
 import React from "react";
+import { Link } from "react-router-dom";
 import css from "./Layout.module.css";
 
 interface LayoutProps {
   children?: React.ReactNode;
 }
 
-function Layout({ children }: LayoutProps) {
+export default function Layout({ children }: LayoutProps) {
   return (
-    <>
-      <div>
-        <a
-          href="https://www.palantir.com/docs/foundry/ontology-sdk/overview/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src={palantirLogo} className={css.logo} alt="Palantir logo" />
-        </a>
-        <a href="https://react.dev" target="_blank" rel="noopener noreferrer">
-          <img src={reactLogo} className={css.logo} alt="React logo" />
-        </a>
-      </div>
-      {children}
-    </>
+    <div className={css.appRoot}>
+      {/* HEADER */}
+      <header className={css.header}>
+        <div className={css.logoGroup}>
+          <Link to="/" className={css.title}>
+            RateMyCourse ND
+          </Link>
+        </div>
+
+        <nav className={css.nav}>
+          <Link to="/" className={css.navLink}>Search</Link>
+          <Link to="/compare" className={css.navLink}>Compare</Link>
+          <Link to="/profile" className={css.navLink}>Profile</Link>
+        </nav>
+      </header>
+
+      {/* PAGE CONTENT */}
+      <main className={css.main}>{children}</main>
+    </div>
   );
 }
-
-export default Layout;

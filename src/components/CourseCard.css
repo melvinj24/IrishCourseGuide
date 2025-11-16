@@ -1,0 +1,95 @@
+.course-card {
+  background: white;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e5e7eb;
+}
+
+.course-card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.course-code {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #6b7280;
+}
+
+.course-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.course-prof a {
+  font-size: 0.9rem;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.course-prof a:hover {
+  text-decoration: underline;
+}
+
+.course-scores {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.score-label {
+  display: block;
+  font-size: 0.75rem;
+  color: #6b7280;
+}
+
+.score-value {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.course-description {
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  color: #4b5563;
+}
+
+.course-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 0.75rem;
+  gap: 1rem;
+}
+
+.course-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tag-pill {
+  background: #eef2ff;
+  color: #4338ca;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.btn-secondary {
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  font-size: 0.85rem;
+  text-decoration: none;
+  color: #111827;
+  background: #f9fafb;
+}
+
+.btn-secondary:hover {
+  background: #e5e7eb;
+}

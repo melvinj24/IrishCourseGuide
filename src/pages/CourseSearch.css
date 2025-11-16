@@ -1,0 +1,70 @@
+.hero h1 {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.hero p {
+  margin-top: 0.35rem;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 230px;
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  padding: 0.45rem 0.9rem;
+}
+
+.filter-select {
+  border-radius: 999px;
+  border: 1px solid #d1d5db;
+  padding: 0.45rem 0.9rem;
+  background: white;
+}
+
+.difficulty-filter {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+.difficulty-filter input {
+  width: 140px;
+  margin-top: 0.15rem;
+}
+
+.results {
+  margin-top: 1.5rem;
+}
+
+.empty-state {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+.profile-summary {
+  margin: 0.75rem 0;
+  padding: 0.75rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+.fit-score {
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  color: #334155;
+}

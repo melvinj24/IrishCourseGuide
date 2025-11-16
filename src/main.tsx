@@ -1,12 +1,11 @@
-import { OsdkProvider } from "@osdk/react";
+import React from "react";
 import ReactDOM from "react-dom/client";
 import { RouterProvider } from "react-router-dom";
-import "./index.css";
-import client from "./client";
 import { router } from "./router";
+import "./index.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
-  <OsdkProvider client={client}>
+  <React.StrictMode>
     <RouterProvider router={router} />
-  </OsdkProvider>,
+  </React.StrictMode>
 );

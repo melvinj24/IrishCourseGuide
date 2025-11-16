@@ -1,10 +1,52 @@
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+.appRoot {
+  font-family: system-ui, sans-serif;
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #1e293b;
 }
 
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  background: white;
+  border-bottom: 1px solid #e2e8f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logoGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1e293b;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.navLink {
+  color: #475569;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.navLink:hover {
+  color: #1e293b;
+}
+
+.main {
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
 }

@@ -1,0 +1,62 @@
+.profile-container {
+  max-width: 720px;
+  margin: auto;
+  text-align: center;
+}
+
+.profile-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #0c2340;
+}
+
+.profile-subtitle {
+  color: #475569;
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.profile-card {
+  background: white;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  text-align: left;
+}
+
+.label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  margin-top: 1rem;
+  display: block;
+}
+
+.input {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  margin-top: 0.4rem;
+}
+
+.slider {
+  width: 100%;
+  margin-top: 0.6rem;
+}
+
+.save-btn {
+  margin-top: 2rem;
+  background: #0c2340;
+  color: white;
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.save-btn:hover {
+  background: #12345a;
+}

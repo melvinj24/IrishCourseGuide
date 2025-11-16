@@ -1,53 +1,102 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useState, useMemo } from "react";
+import Layout from "../components/Layout";
+import CourseCard from "../components/CourseCard";
+import { courses } from "../data/mockData";
+import { loadProfile } from "../data/profile";
+import "./CourseSearch.css";
 
-function CourseSearch() {
+export default function CourseSearch() {
+  const profile = loadProfile();
+
   const [query, setQuery] = useState("");
-  const [courses, setCourses] = useState([]);
+  const [department, setDepartment] = useState<"ALL" | string>("ALL");
+  const [maxDifficulty, setMaxDifficulty] = useState(5);
 
-  // TODO: Replace with Foundry Object API calls
-  async function searchCourses() {
-    if (query.length < 2) {
-      setCourses([]);
-      return;
-    }
+  const departments = useMemo(
+    () => Array.from(new Set(courses.map((c) => c.department))).sort(),
+    []
+  );
 
-    // TEMP MOCK — we'll integrate Foundry data next
-    const mockResults = [
-      { id: "econ-30120", name: "Intermediate Microeconomics", professor: "Dunn" },
-      { id: "acct-20100", name: "Intro to Accounting", professor: "O'Connor" },
-    ].filter(c => c.name.toLowerCase().includes(query.toLowerCase()));
+  const filteredCourses = useMemo(
+    () =>
+      courses.filter((c) => {
+        const matchesQuery =
+          query.trim() === "" ||
+          c.name.toLowerCase().includes(query.toLowerCase()) ||
+          c.code.toLowerCase().includes(query.toLowerCase());
 
-    setCourses(mockResults);
-  }
+        const matchesDept = department === "ALL" || c.department === department;
 
-  useEffect(() => {
-    searchCourses();
-  }, [query]);
+        const matchesDifficulty = c.difficulty <= maxDifficulty;
+
+        // simple personalization: user’s preference matters
+        const matchesPreference =
+          c.difficulty <= profile.difficultyPreference + 1;
+
+        return matchesQuery && matchesDept && matchesDifficulty && matchesPreference;
+      }),
+    [query, department, maxDifficulty, profile]
+  );
 
   return (
-    <div style={{ padding: "2rem" }}>
-      <h1>RateMyCourse ND</h1>
-      <p>Search across Courseicel, RMP, and ND data sources</p>
+    <Layout>
+      <section className="hero">
+        <h1>RateMyCourse ND</h1>
+        <p>
+          One place for Notre Dame students to see Coursicle demand, RateMyProf
+          vibes, and ND course data — personalized to YOU.
+        </p>
 
-      <input
-        style={{ padding: "0.5rem", width: "300px", marginTop: "1rem" }}
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search courses or professors..."
-      />
+        <div className="profile-bar">
+          Your profile: {profile.major}, {profile.year},{" "}
+          Difficulty pref {profile.difficultyPreference}/5, Workload tolerance{" "}
+          {profile.workloadTolerance}/5
+        </div>
 
-      <ul style={{ marginTop: "1rem" }}>
-        {courses.map((c) => (
-          <li key={c.id}>
-            <Link to={`/course/${c.id}`}>
-              {c.name} — {c.professor}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+        <div className="search-row">
+          <input
+            className="search-input"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search courses or professors..."
+          />
+
+          <select
+            className="filter-select"
+            value={department}
+            onChange={(e) => setDepartment(e.target.value)}
+          >
+            <option value="ALL">All departments</option>
+            {departments.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
+          </select>
+
+          <div className="difficulty-filter">
+            <label>Max difficulty: {maxDifficulty.toFixed(1)}</label>
+            <input
+              type="range"
+              min={1}
+              max={5}
+              step={0.5}
+              value={maxDifficulty}
+              onChange={(e) => setMaxDifficulty(Number(e.target.value))}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="results">
+        {filteredCourses.length === 0 ? (
+          <div className="empty-state">
+            No courses match your filters and profile preferences.
+          </div>
+        ) : (
+          filteredCourses.map((c) => <CourseCard key={c.id} course={c} />)
+        )}
+      </section>
+    </Layout>
   );
 }
-
-export default CourseSearch;
